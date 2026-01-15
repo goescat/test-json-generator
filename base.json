@@ -1,0 +1,14 @@
+{
+  "address_id": "addr_001",
+  "recipient_name": "王小明",
+  "address_type": "home",
+  "address_info": {
+    "city": "台北市",
+    "district": "信義區",
+    "street": "信義路五段123號",
+    "postal_code": "110"
+  },
+  "country": "Taiwan",
+  "phone": "+886912345678",
+  "notes": "靠近台北101"
+}

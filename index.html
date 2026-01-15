@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<title>測試 JSON 產生器</title>
+<style>
+  body { font-family: Arial, sans-serif; margin: 20px; }
+  textarea { width: 100%; height: 300px; font-family: monospace; }
+  .checkbox-container { margin: 10px 0; }
+  label { margin-left: 6px; }
+</style>
+</head>
+<body>
+
+<h1>測試 JSON 產生器</h1>
+
+<div class="checkbox-container" id="buttons-container">
+  <!-- button will be generated from buttons.json -->
+</div>
+
+<textarea id="json-editor" placeholder="loading..."></textarea>
+
+<script>
+let baseJson = {};
+let buttonConfigs = [];
+
+// === load base.json and buttons.json ===
+Promise.all([
+  fetch('base.json').then(res => res.json()),
+  fetch('buttons.json').then(res => res.json())
+])
+.then(([baseData, buttonData]) => {
+  baseJson = baseData;
+  buttonConfigs = buttonData;
+  initEditor();
+})
+.catch(err => {
+  console.error('Load JSON failed:', err);
+  document.getElementById('json-editor').value = 'Load JSON failed: ' + err;
+});
+
+// === initialize editor ===
+function initEditor() {
+  const editor = document.getElementById('json-editor');
+  const container = document.getElementById('buttons-container');
+  editor.value = JSON.stringify(baseJson, null, 2);
+
+  buttonConfigs.forEach((btnConfig, index) => {
+    const checkbox = document.createElement('input');
+    checkbox.type = 'checkbox';
+    checkbox.id = 'btn_' + index;
+
+    const label = document.createElement('label');
+    label.htmlFor = checkbox.id;
+    label.innerText = btnConfig.btn_title;
+
+    checkbox.addEventListener('change', () => {
+      try {
+        let currentJson = JSON.parse(editor.value);
+
+        // to json path
+        let target = currentJson;
+        btnConfig.insertPath.forEach(key => {
+          if (!target[key]) target[key] = {};
+          target = target[key];
+        });
+
+        if (checkbox.checked) {
+          Object.assign(target, btnConfig.content);
+        } else {
+          Object.keys(btnConfig.content).forEach(k => {
+            delete target[k];
+          });
+        }
+
+        editor.value = JSON.stringify(currentJson, null, 2);
+      } catch (e) {
+        alert('JSON format error, cannot proceed!');
+      }
+    });
+
+    const div = document.createElement('div');
+    div.appendChild(checkbox);
+    div.appendChild(label);
+    container.appendChild(div);
+  });
+}
+</script>
+
+</body>
+</html>

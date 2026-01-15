@@ -1,0 +1,22 @@
+[
+  {
+    "btn_title": "加入 geo_location",
+    "insertPath": [],
+    "content": {
+      "geo_location": {
+        "latitude": 25.033968,
+        "longitude": 121.564468
+      }
+    }
+  },
+  {
+    "btn_title": "加入 building",
+    "insertPath": [
+      "address_info"
+    ],
+    "content": {
+      "building_name": "信義第一大樓",
+      "floor": "10F"
+    }
+  }
+]
